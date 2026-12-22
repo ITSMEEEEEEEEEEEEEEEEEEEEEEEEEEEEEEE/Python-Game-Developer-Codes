@@ -1,50 +1,35 @@
-
 import pgzrun
-import random
 
-WIDTH = 1000
-HEIGHT = 700
-
-# CREATE SMILEY FACES
-smileys = []
-
-for i in range(50):
-    x = random.randint(50, WIDTH - 50)
-    y = random.randint(50, HEIGHT - 50)
-    size = random.randint(20, 40)
-
-    smileys.append((x, y, size))
+WIDTH = 600
+HEIGHT = 500
 
 
 def draw():
-    screen.fill((0, 0, 0))
+    screen.clear()
+    screen.fill("lightblue")
 
-    for x, y, size in smileys:
-    
-        screen.draw.filled_circle((x, y), size, (255, 255, 0))
-        screen.draw.circle((x, y), size, (0, 0, 0))
+    screen.draw.filled_circle((300, 250) , 150, "yellow")
 
-        # TWO BLACK DOT EYES
-        screen.draw.filled_circle(
-            (x - size // 3, y - size // 4),
-            max(2, size // 10),
-            (0, 0, 0)
-        )
+    screen.draw.filled_circle((245, 210), 20, "black")
 
-        screen.draw.filled_circle(
-            (x + size // 3, y - size // 4),
-            max(2, size // 10),
-            (0, 0, 0)
-        )
+    screen.draw.filled_circle((355, 210), 20, "black")
 
-        screen.draw.line(
-            Rect(x - size // 2, y - size // 5,
-                 size, size // 2),
-            0, 180,
-            (0, 0, 0),
-            4
-        )
-
+    screen.draw.line((230, 290) , (260, 320), "black")
+    screen.draw.line((260, 320) , (300, 330), "black")
+    screen.draw.line((300, 330) , (340, 320), "black")
+    screen.draw.line((340, 320) , (370, 290), "black")
 
 pgzrun.go()
+
+
+
+
+
+
+
+
+
+
+
+
 
