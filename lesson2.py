@@ -45,28 +45,146 @@ def triangle(x1, y1, x2, y2, x3, y3, color):
     for y in range(int(top), int(bottom) +1):
         points = []
 
-     if y1 != y3:
+    if y1 != y3:
         if min(y1, y2) <= y <= max(y1, y2):
             x = x1 + (y - y1) * (x2 - x1) /(y2 - y1)
-            points.append(x)
+            points.apped(x)
+    
+    if y2 != y3:
+        if min(2, y3) <= y <= max(y2, y3):
+            x = x2 + (y - y2) * (x3 - x2) /(y3 - y2)
+            points.apped(x)
 
+    if y3 != y1:
+        if min(y3, y1) <= y <= max(y3, y1):
+            x = x3 + (y - y3) * (x3 - x1) /(y3 - y1)
+            points.apped(x)
 
+    if len(points) >= 2:
 
+        left = int(min(points))
+        right = int(max(points))
 
+        screen.draw.line((left, y), (right, y), color)
 
+stars = [
+    (20, 25), (43, 48), (65, 18), (89, 58), (112, 35),
+    (135, 12), (158, 52), (181, 28), (205, 70), (230, 40),
+    (255, 18), (280, 62), (305, 30), (330, 12), (355, 48),
+    (380, 25), (405, 67), (430, 38), (455, 15), (480, 55),
+    (505, 28), (530, 10), (555, 46), (580, 70), (605, 30),
+    (630, 52), (655, 20), (680, 64), (705, 37), (730, 12),
+    (755, 55), (780, 28), (805, 68), (830, 42), (855, 17),
+    (880, 50), (905, 30), (930, 12), (955, 58), (980, 35),
+    (15, 95), (45, 120), (75, 88), (105, 140), (135, 110),
+    (165, 128), (195, 92), (225, 150), (255, 105), (285, 135),
+    (315, 95), (345, 145), (375, 112), (405, 155), (435, 105),
+    (465, 135), (495, 92), (525, 125), (555, 102), (585, 145),
+    (615, 110), (645, 135), (675, 98), (705, 145), (735, 115),
+    (765, 135), (795, 95), (825, 145), (855, 105), (885, 135),
+    (915, 100), (945, 125), (975, 105)
+]
 
+def draw_stars():
 
+    for x, y in stars:
 
+        screen.draw.filled_circle((x, y), 1, STARS)
 
+def draw_moon():
 
+    screen.draw.filled_circle((790, 85), 43, MOON)
 
+def draw_tree(x, top):
 
+    rectangle(x - 12, top + 75, 24, 145, BARK)
 
+    triangle(x, top + 30, x - 65, top + 125, x + 65, top + 125, TREE_3)
 
+    triangle(x, top + 53, x - 95, top + 53, x + 95, top + 125, TREE_2)
 
+    triangle(x, top + 25, x - 42, top + 65, x + 42, top + 65, TREE_1)
 
+def draw_house():
 
+    rectangle(350, 275, 210, 185, HOUSE)
 
+    triangle(315, 278, 455, 165, 595, 278, ROOF)
+
+    rectangle(315, 270, 280, 10, ROOF)
+
+    rectangle(380, 320, 43, 43, WINDOW)
+
+    rectangle(480, 320, 43, 43, WINDOW)
+
+    rectangle(440, 385, 53, 75, DOOR)
+
+    screen.draw.filled_circle((482, 422), 2 ,(220, 150, 50))
+
+def draw_ground():
+
+    rectangle(0, 478, 1000, 122, GROUND)
+
+fence_y = 440
+
+rectangle(0, fence_y, 1000, 8, FENCE)
+
+rectangle(0, fence_y + 27, 1000, 8, FENCE)
+
+x = 20
+
+while x < 1000:
+
+    rectangle(x, fence_y - 12, 13, 55, FENCE)
+
+    x = x + 38
+
+def draw_fire():
+
+    triangle(700, 430, 680, 475, (255, 123, 0))
+
+    triangle(700, 440, 690, 474, 710, 474, (255, 224, 0))
+
+    rectangle(682, 472, 36, 7, (190, 55, 0))
+
+def draw_smoke():
+
+    screen.draw.filled_circle((700, 425), 10, SMOKE)
+
+    screen.draw.filled_circle((713, 395), 11, SMOKE)
+
+    screen.draw.filled_circle((707, 335), 12, SMOKE)
+
+    screen.draw.filled_circle((700, 305), 13, SMOKE)
+
+    screen.draw.filled_circle((687, 275), 13, SMOKE)
+
+    screen.draw.filled_circle((683, 245), 10, SMOKE)
+
+    screen.draw.filled_circle((686, 215), 10, SMOKE)
+
+def draw_fireflies():
+
+   fireflies = [
+        (133, 320),
+        (310, 310),
+        (350, 330),
+        (470, 320),
+        (610, 280),
+        (765, 350),
+        (850, 380),
+        (785, 400),
+        (700, 370),
+        (585, 450),
+        (340, 450),
+        (140, 470),
+        (370, 520),
+        (700, 500),
+        (725, 515),
+        (800, 530),
+        (795, 465),
+    ] 
+   for x, y in fireflies:
 
 
 
