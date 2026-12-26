@@ -23,7 +23,7 @@ ROOF = (112, 48, 4)
 
 DOOR = (77, 35, 5)
 
-WINDOW  = (255, 237, 92)
+WINDOW  = (255, 247, 92)
 
 FENCE = (184, 132, 67)
 
@@ -33,10 +33,10 @@ MOON = (245, 245, 218)
 
 STARS = (220, 225, 240)
 
-FIREFLY = (255, 344, 60)
+FIREFLY = (255, 244, 60)
 
 def rectangle (x,y, width, height , color):
-    for yy in range (int(y + height)):
+    for yy in range (int(y), int(y + height)):
         screen.draw.line((int(x), yy), (int(x + width), yy), color)
 def triangle(x1, y1, x2, y2, x3, y3, color):
     top = min(y1, y2, y3)
@@ -45,27 +45,27 @@ def triangle(x1, y1, x2, y2, x3, y3, color):
     for y in range(int(top), int(bottom) +1):
         points = []
 
-    if y1 != y3:
-        if min(y1, y2) <= y <= max(y1, y2):
-            x = x1 + (y - y1) * (x2 - x1) /(y2 - y1)
-            points.apped(x)
-    
-    if y2 != y3:
-        if min(2, y3) <= y <= max(y2, y3):
-            x = x2 + (y - y2) * (x3 - x2) /(y3 - y2)
-            points.apped(x)
+        if y1 != y2:
+            if min(y1, y2) <= y <= max(y1, y2):
+                x = x1 + (y - y1) * (x2 - x1) /(y2 - y1)
+                points.append(x)
+        
+        if y2 != y3:
+            if min(y2, y3) <= y <= max(y2, y3):
+                x = x2 + (y - y2) * (x3 - x2) /(y3 - y2)
+                points.append(x)
 
-    if y3 != y1:
-        if min(y3, y1) <= y <= max(y3, y1):
-            x = x3 + (y - y3) * (x3 - x1) /(y3 - y1)
-            points.apped(x)
+        if y3 != y1:
+            if min(y3, y1) <= y <= max(y3, y1):
+                x = x3 + (y - y3) * (x1 - x3) /(y1 - y3)
+                points.append(x)
 
-    if len(points) >= 2:
+        if len(points) >= 2:
 
-        left = int(min(points))
-        right = int(max(points))
+            left = int(min(points))
+            right = int(max(points))
 
-        screen.draw.line((left, y), (right, y), color)
+            screen.draw.line((left, y), (right, y), color)
 
 stars = [
     (20, 25), (43, 48), (65, 18), (89, 58), (112, 35),
@@ -101,9 +101,9 @@ def draw_tree(x, top):
 
     triangle(x, top + 30, x - 65, top + 125, x + 65, top + 125, TREE_3)
 
-    triangle(x, top + 53, x - 95, top + 53, x + 95, top + 125, TREE_2)
+    triangle(x, top , x - 53, top +  95,x + 53, top + 95, TREE_2)
 
-    triangle(x, top + 25, x - 42, top + 65, x + 42, top + 65, TREE_1)
+    triangle(x, top - 25, x - 42, top + 65, x + 42, top + 65, TREE_1)
 
 def draw_house():
 
@@ -125,23 +125,25 @@ def draw_ground():
 
     rectangle(0, 478, 1000, 122, GROUND)
 
-fence_y = 440
+def draw_fence():
 
-rectangle(0, fence_y, 1000, 8, FENCE)
+    fence_y = 440
 
-rectangle(0, fence_y + 27, 1000, 8, FENCE)
+    rectangle(0, fence_y, 1000, 8, FENCE)
 
-x = 20
+    rectangle(0, fence_y + 27, 1000, 8, FENCE)
 
-while x < 1000:
+    x = 20
 
-    rectangle(x, fence_y - 12, 13, 55, FENCE)
+    while x < 1000:
 
-    x = x + 38
+        rectangle(x, fence_y - 12, 13, 55, FENCE)
+
+        x = x + 38
 
 def draw_fire():
 
-    triangle(700, 430, 680, 475, (255, 123, 0))
+    triangle(700, 430, 680, 475, 720, 475,  (255, 123, 0))
 
     triangle(700, 440, 690, 474, 710, 474, (255, 224, 0))
 
@@ -153,7 +155,9 @@ def draw_smoke():
 
     screen.draw.filled_circle((713, 395), 11, SMOKE)
 
-    screen.draw.filled_circle((707, 335), 12, SMOKE)
+    screen.draw.filled_circle((707, 365), 11, SMOKE)
+
+    screen.draw.filled_circle((709, 335), 12, SMOKE)
 
     screen.draw.filled_circle((700, 305), 13, SMOKE)
 
@@ -186,6 +190,39 @@ def draw_fireflies():
     ] 
    for x, y in fireflies:
 
+       screen.draw.filled_circle((x, y), 2, FIREFLY)
+
+def draw():
+
+       screen.fill(SKY)
+
+       draw_stars()
+
+       draw_moon()
+
+       draw_tree(150, 315)
+
+       draw_tree(275, 315)
+
+       draw_tree(850, 315)
+
+       draw_tree(950, 315)
+
+       draw_house()
+
+       draw_ground()
+
+       draw_fence()
+
+       draw_fire()
+
+       draw_smoke()
+
+       draw_fireflies()
+
+pgzrun.go()
+
+    
 
 
 
